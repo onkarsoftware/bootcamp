@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Odd or Even Checker</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      display: flex; justify-content: center; align-items: center; 
+      height: 100vh; background: #0f172a; color: #e5e7eb;
+    }
+    .box {
+      background: #1e293b; padding: 20px; border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4); width: 300px;
+    }
+    input {
+      width: 100%; padding: 10px; border-radius: 8px;
+      border: 1px solid #334155; background: #0f172a; color: #e5e7eb;
+    }
+    button {
+      margin-top: 10px; width: 100%; padding: 10px;
+      border-radius: 8px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #22d3ee, #a78bfa); 
+      font-weight: bold; color: #0f172a;
+    }
+    .result {
+      margin-top: 15px; padding: 10px; border-radius: 8px; 
+      text-align: center; font-weight: bold;
+    }
+    .even { background: #34d399; color: #0f172a; }
+    .odd { background: #f87171; color: #0f172a; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Odd or Even Checker</h2>
+    <input type="number" id="num" placeholder="Enter a number">
+    <button onclick="checkNumber()">Check</button>
+    <div id="output" class="result">Result will appear here</div>
+  </div>
+
+  <script>
+    function checkNumber() {
+      const n = parseInt(document.getElementById("num").value);
+      const output = document.getElementById("output");
+
+      if (isNaN(n)) {
+        output.textContent = "Please enter a valid number!";
+        output.className = "result";
+        return;
+      }
+
+      if (n % 2 === 0) {
+        output.textContent = n + " is Even";
+        output.className = "result even";
+      } else {
+        output.textContent = n + " is Odd";
+        output.className = "result odd";
+      }
+    }
+  </script>
+</body>
+</html>
